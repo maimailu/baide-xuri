@@ -145,11 +145,18 @@
       </div>
       <div class="container location-aerial-wrap" aria-label="航空城生活圈空拍圖">
         <div class="env-desktop">
-          <img src="assets/location-aerial.jpg" alt="航空城生活圈空拍圖">
+          <!-- env-glow-wrap：圖片外包一層，光點(.env-glow)才能用「圖片百分比」對準光柱（light-dots.js 產生光點） -->
+          <div class="env-glow-wrap">
+            <img src="assets/location-aerial.jpg" alt="航空城生活圈空拍圖">
+            <div class="env-glow" aria-hidden="true"></div>
+          </div>
         </div>
         <div class="env-mobile">
           <div class="env-mobile__scroll" tabindex="0" aria-label="航空城生活圈空拍圖，可左右滑動查看完整圖片">
-            <img src="assets/location-aerial.jpg" alt="航空城生活圈空拍圖">
+            <div class="env-glow-wrap">
+              <img src="assets/location-aerial.jpg" alt="航空城生活圈空拍圖">
+              <div class="env-glow" aria-hidden="true"></div>
+            </div>
           </div>
           <!-- 手機版空拍圖滑動引導：覆蓋圖片上，不阻擋手指觸控 -->
           <div class="env-mobile__gesture" aria-hidden="true">
@@ -560,6 +567,7 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jquery-twzipcode@1.7.14/jquery.twzipcode.min.js"></script>
   <script src="app.js"></script>
+  <script src="light-dots.js"></script>
 
   <!-- WOW scroll reveal -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>

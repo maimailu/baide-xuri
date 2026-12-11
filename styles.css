@@ -1093,6 +1093,31 @@ p{
 .reserve-meta{margin:0 0 22px}
 .reserve-meta span{line-height:1.7}
 
+/* ===== 空拍圖光點（光點由 light-dots.js 產生；位置、數量、速度在那支檔案的 CONFIG 調整）===== */
+.env-glow-wrap{position:relative}
+.env-mobile__scroll .env-glow-wrap{display:inline-block;vertical-align:top}
+.env-glow{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.env-glow i{
+  position:absolute;left:var(--x);top:var(--y);
+  width:var(--s);height:var(--s);
+  margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius:50%;
+  /* 光點顏色：中心白、外圈暖橘（配合這張圖的光柱） */
+  background:radial-gradient(circle,#fff 0%,#fff6e6 32%,#ffd09a 58%,rgba(255,190,120,0) 74%);
+  box-shadow:0 0 12px 4px rgba(255,205,150,.7);
+  opacity:0;will-change:transform,opacity;
+  animation:env-dot-rise var(--d) linear var(--dl) infinite;
+}
+.env-glow.is-paused i{animation-play-state:paused}
+@keyframes env-dot-rise{
+  0%{transform:translate3d(0,0,0) scale(.5);opacity:0}
+  12%{opacity:var(--o)}
+  50%{transform:translate3d(var(--sw),calc(var(--rise,200px) * -.5),0) scale(1)}
+  82%{opacity:calc(var(--o) * .7)}
+  100%{transform:translate3d(calc(var(--sw) * -.5),calc(var(--rise,200px) * -1),0) scale(.6);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.env-glow{display:none}}
+
 /* ===== 測試：拿掉各區塊的背景遮罩，直接顯示 bg01~bg12 原圖 =====
    要還原：刪掉從這一行到檔案結尾的整段即可
    （40 米園道 .park-overlay 已還原成原始設定：105deg 黑色 60% → 透明，不在下面名單內）===== */

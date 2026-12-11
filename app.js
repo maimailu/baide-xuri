@@ -1848,7 +1848,11 @@ document.addEventListener(
     dismissed = true;
     hint.classList.add('is-dismissed');
   };
-  viewport.addEventListener('scroll', dismiss, { passive: true, once: true });
+  viewport.addEventListener('scroll', () => {
+    // 開場程式把圖移到光柱位置（light-dots.js）不算使用者滑動，提示要保留
+    if (Math.abs(viewport.scrollLeft - Number(viewport.dataset.autoLeft || 0)) < 3) return;
+    dismiss();
+  }, { passive: true });
   viewport.addEventListener('touchmove', dismiss, { passive: true, once: true });
   viewport.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') dismiss();
